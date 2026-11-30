@@ -445,5 +445,22 @@
     });
   });
 
+
+  /* ---------- Live commission status ---------- */
+
+  safe("commission status", function () {
+    var pill = document.getElementById("commissionStatus");
+    var label = document.getElementById("commissionStatusText");
+    if (!pill || !label || typeof COMMISSION_STATUS === "undefined") return;
+
+    var state = (COMMISSION_STATUS.status || "open").toLowerCase();
+    if (state !== "open" && state !== "limited" && state !== "closed") state = "open";
+    pill.setAttribute("data-status", state);
+
+    if (COMMISSION_STATUS.text) {
+      label.textContent = COMMISSION_STATUS.text;
+    }
+  });
+
   console.log("[portfolio] setup complete");
 })();
